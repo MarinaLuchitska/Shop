@@ -2,6 +2,7 @@ package com.example.demo.handler;
 
 import com.example.demo.entity.Client;
 import com.example.demo.entity.Greeting;
+import com.example.demo.entity.User;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.BodyInserters;
@@ -42,5 +43,25 @@ public class GreetingHandler {
                 .ok()
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(clients, Client.class);
+    }
+
+    public Mono<ServerResponse> users(ServerRequest request) {
+        return ServerResponse
+                .ok()
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(BodyInserters.fromValue("User Page"));
+    }
+
+    public Mono<ServerResponse> admin(ServerRequest request) {
+        Flux<User> users = Flux.just(
+                new User(1L, "Vasya", "1234"),
+                new User(2L, "Inna", "1234"),
+                new User(3L, "Ira", "1234")
+        );
+
+        return ServerResponse
+                .ok()
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(users, User.class);
     }
 }
